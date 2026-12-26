@@ -5,8 +5,8 @@
 const { default: listen } = require('async-listen')
 const { createServer } = require('http')
 
-const got = require('got').extend({
-  retry: 0,
+const got = require('got').default.extend({
+  retry: { limit: 0 },
   responseType: 'text',
   throwHttpErrors: false,
   resolveBodyOnly: true
