@@ -572,7 +572,7 @@ test('unmatched request with Express-style final handler does not hang', async t
   const url = await runServer(t, router)
   const missing = await got(new URL('/missing', url).toString(), {
     resolveBodyOnly: false,
-    timeout: 2000
+    timeout: { request: 2000 }
   })
   t.is(missing.statusCode, 404)
   t.is(await got(new URL('/only', url).toString()), 'ok')
